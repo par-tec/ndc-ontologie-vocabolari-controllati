@@ -30,7 +30,42 @@ components:
           notation: "85.5"
         - id: "855101"
           notation: "85.51.09"
-
+    AtecoCSV:
+      x-jsonld-type: covapit:PrivateOrgActivityType
+      x-jsonld-context:
+        covapit: https://w3id.org/italia/onto/COV/
+        skos: "http://www.w3.org/2004/02/skos/core#"
+        "@base": "https://w3id.org/italia/stat/controlled-vocabulary/economy/ateco-2025/"
+        notation: "skos:notation"
+        label_en:
+          "@id": "skos:prefLabel"
+          "@language": "en"
+        label_it:
+          "@id": "skos:prefLabel"
+          "@language": "it"
+        label_de:
+          "@id": "skos:prefLabel"
+          "@language": "de"
+      properties:
+        notation:
+          type: string
+        label_it:
+          type: string
+        label_en:
+          type: string
+        label_de:
+          type: string
+      type: object
+      required:
+        - notation
+        - label_it
+        - label_en
+        - label_de
+      example:
+        notation: "85.51.09"
+        label_it: manufattura
+        label_en: manufacturing
+        label_de: buzzing
     Ateco:
       x-jsonld-type: covapit:PrivateOrgActivityType
       x-jsonld-context:
