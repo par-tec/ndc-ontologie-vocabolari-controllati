@@ -1,0 +1,75 @@
+openapi: 3.0.1
+info:
+  version: "versione 2025"
+  title: Classificazione Ateco 2025
+  description: |-
+    Classificazione statistica delle attività economiche finalizzata all’elaborazione di statistiche ufficiali, aventi per oggetto i fenomeni relativi alla partecipazione delle unità produttive ai processi economici. La classificazione è direttamente derivata da NACE Rev. 2.1 (Regolamento delegato (Ue) 2023/137 della Commissione che modifica il Regolamento (CE) n. 1893/2006 del Parlamento europeo e del Consiglio; rettifica n. 2024/90720). La classificazione Ateco 2025 comprende 1.290 sottocategorie, 920 categorie, raggruppate in 651 classi, 272 gruppi, 87 divisioni, 22 sezioni.
+      La struttura delle versioni precedenti è:
+      - Ateco 2007 1° rilascio: 996 categorie, raggruppate in 615 classi, 272 gruppi, 88 divisioni, 21 sezioni; negli anni la classificazione ha subito due aggiornamenti, uno nel 2021 l'altro nel 2022;
+      - Ateco 2002: 883 categorie, raggruppate in 514 classi, 224 gruppi, 62 divisioni, 17 sezioni, 16 sottosezioni;
+      - Ateco 1991: 874 categorie, raggruppate in 512 classi, 222 gruppi, 60 divisioni, 17 sezioni, 16 sottosezioni
+paths: {}
+components:
+  schemas:
+    AtecoCodes:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/Ateco"
+      example:
+        items:
+        - id: "C"  
+          label: "manufacturing"
+          level: "1"
+          notation: "C"
+        - id: "855"
+          label: Other education
+          level: "3"
+          notation: "85.5"
+        - id: "855101"
+          notation: "85.51.09"
+
+    Ateco:
+      x-jsonld-type: covapit:PrivateOrgActivityType
+      x-jsonld-context:
+        covapit: https://w3id.org/italia/onto/COV/
+        "id": "@id"
+        skos: "http://www.w3.org/2004/02/skos/core#"
+        "@base": "https://w3id.org/italia/stat/controlled-vocabulary/economy/ateco-2025/"
+        label:
+          "@id": "skos:prefLabel"
+          "@language": "en"
+        level:
+          "@id": "covapit:hasRankOrder"
+        notation: "skos:notation"
+      type: object
+      required:
+        - id
+        - notation
+        - level
+        - label
+      properties:
+        id:
+          type: string
+          description: The identifier associated with the URI.
+            When present this can be used to re-construct the resource
+            URI using a `@base`.
+        label:
+          type: string
+          description: The skos:prefLabel or the dct:title of the resource.
+        notation:
+          type: string
+          description: The skos:notation of the resource. This may or may not
+            be a value used to construct the URI.
+        level:
+          type: string
+          description: The level of the resource, useful to associate
+            the taxonomy level of the resource (e.g., in case of nested resources).
+      example:
+        notation: "85.51.09"
+        label: manufacturing
+        level: "1"
+        id: "855101"
+
